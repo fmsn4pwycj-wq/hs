@@ -111,8 +111,10 @@ export function AppProvider(p: ProviderProps) {
     const connect = async () => {
       if (disposed) return;
       setStatus('connecting');
-      const { data } = await supabase.auth.getSession();
-      if (data.session) supabase.realtime.setAuth(data.session.access_token);
+      // Let supabase-js supply (and refresh) the user's access token for private channels.
+      // A manually pinned token would expire after an hour and silently close the channel.
+      await supabase.auth.getSession();
+      try { await supabase.realtime.setAuth(); } catch (e: any) { reportDiag('realtime-auth', String(e?.message ?? e)); }
       const ch = supabase.channel(`conv:${p.conversationId}`, {
         config: { private: true, broadcast: { self: false }, presence: { key: p.me.id } },
       });
