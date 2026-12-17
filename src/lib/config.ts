@@ -15,4 +15,5 @@ export const ALLOWED: Record<'image' | 'video' | 'file', RegExp> = {
   video: /^video\/(mp4|webm|quicktime|3gpp)$/,
   file: /^(application\/(pdf|zip|x-zip-compressed|msword|vnd\.openxmlformats-officedocument\.[a-z.]+|vnd\.ms-excel|vnd\.ms-powerpoint|rtf)|text\/(plain|csv|markdown)|audio\/(mpeg|mp4|aac|ogg|webm|wav|x-m4a))$/,
 };
-export const APP_VERSION = '1.0.0';
+declare const __BUILD_TIME__: string;
+export const APP_VERSION = `1.1 (${typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : 'dev'})`;

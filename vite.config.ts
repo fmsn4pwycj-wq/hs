@@ -10,6 +10,7 @@ const base = process.env.VITE_BASE || '/';
 
 export default defineConfig({
   base,
+  define: { __BUILD_TIME__: JSON.stringify(new Date().toISOString().slice(5, 16).replace('T', ' ')) },
   plugins: [
     react(),
     VitePWA({

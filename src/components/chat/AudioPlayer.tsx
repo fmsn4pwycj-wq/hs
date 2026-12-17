@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../Icon';
 import { formatDuration } from '../../i18n';
 import { getDecryptedUrl, type AttMeta } from '../../lib/media';
+import { setAudioSession } from './useRecorder';
 
 const SPEEDS = [1, 1.5, 2];
 
@@ -47,7 +48,9 @@ export function AudioPlayer({ att, localUrl }: { att: AttMeta; localUrl?: string
       setLoading(false);
     }
     const a = audio.current!;
+    setAudioSession('playback');
     a.playbackRate = speed;
+    a.volume = 1;
     if (a.paused) await a.play().catch(() => setErr(true)); else a.pause();
   };
 

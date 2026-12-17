@@ -2,6 +2,11 @@ import { useCallback, useRef, useState } from 'react';
 
 const MIME_PREFS = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/aac'];
 
+/** iOS 17+: tell Safari what the audio is for, so playback uses the loud speaker, not the earpiece. */
+export function setAudioSession(type: 'play-and-record' | 'playback' | 'auto') {
+  try { const s = (navigator as any).audioSession; if (s && s.type !== type) s.type = type; } catch { /* unsupported */ }
+}
+
 export interface Recording { blob: Blob; dur: number; wave: number[]; url: string; }
 
 /** Microphone recording with live level sampling for the animated waveform. */
@@ -22,13 +27,16 @@ export function useRecorder() {
     clearInterval(timer.current);
     stream.current?.getTracks().forEach((t) => t.stop()); stream.current = null;
     ctx.current?.close().catch(() => {}); ctx.current = null;
+    setAudioSession('playback');
   };
 
   const start = useCallback(async () => {
-    const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
+    setAudioSession('play-and-record');
+    // Echo cancellation makes voice notes sound distant/metallic on iPhone; it is only needed for calls.
+    const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true, channelCount: 1, sampleRate: 48000 } });
     stream.current = s;
     const mime = MIME_PREFS.find((m) => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(m)) ?? '';
-    const r = new MediaRecorder(s, { ...(mime ? { mimeType: mime } : {}), audioBitsPerSecond: 24000 });
+    const r = new MediaRecorder(s, { ...(mime ? { mimeType: mime } : {}), audioBitsPerSecond: 64000 });
     chunks.current = []; samples.current = []; result.current = null;
     r.ondataavailable = (e) => e.data.size && chunks.current.push(e.data);
     r.start(250);
