@@ -89,7 +89,7 @@ function Albums() {
     <>
       <div className="mb-4 flex items-center gap-2">
         <div className="flex-1"><Segmented value={kind} onChange={setKind} options={[{ v: 'photo', label: t('photoAlbums') }, { v: 'video', label: t('videoAlbums') }]} /></div>
-        <button className="btn-accent h-11 w-11 p-0" disabled={!ready} onClick={() => setCreating(true)} aria-label={t('newAlbum')}><Icon name="plus" /></button>
+        <button className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-bg shadow-soft transition active:scale-95 disabled:opacity-50" disabled={!ready} onClick={() => setCreating(true)} aria-label={t('newAlbum')}><Icon name="plus" /></button>
       </div>
       {loading ? <div className="flex justify-center p-6"><Spinner /></div> : list.length === 0 ? <Empty /> : (
         <div className="grid grid-cols-2 gap-3">
@@ -189,11 +189,15 @@ function AlbumView({ album, items, onBack, reload }: { album: Album; items: Item
           const { error } = await supabase.from('memory_albums').delete().eq('id', album.id);
           if (error) toast(error.message); else { onBack(); reload(); }
         }}><Icon name="trash" /></button>
-        <button className="btn-accent h-11 w-11 p-0" onClick={() => input.current?.click()} aria-label={t('addMedia')}><Icon name="plus" /></button>
+        <button className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-bg shadow-soft transition active:scale-95 disabled:opacity-50" onClick={() => input.current?.click()} aria-label={t('addMedia')}><Icon name="plus" size={24} /></button>
       </div>
-      <input ref={input} type="file" hidden multiple accept={album.kind === 'video' ? 'video/*' : 'image/*'} onChange={(e) => { void add(e.target.files); e.target.value = ''; }} />
+      <input ref={input} type="file" hidden multiple accept="image/*,video/*" onChange={(e) => { void add(e.target.files); e.target.value = ''; }} />
       {busy > 0 && <div className="mb-3 flex items-center gap-2 text-sm text-ink/60"><Spinner size={16} /> {t('uploading')} ({busy})</div>}
-      {items.length === 0 && !busy ? <Empty /> : (
+      {items.length === 0 && !busy ? (
+        <button onClick={() => input.current?.click()} className="flex w-full flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-accent/40 py-16 text-accent">
+          <Icon name="plus" size={36} /><span>{t('addMedia')}</span>
+        </button>
+      ) : (
         <div className="grid grid-cols-3 gap-1.5">
           {items.map((i) => {
             const b = dec<ItemBody>(i);

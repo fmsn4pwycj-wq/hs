@@ -8,7 +8,10 @@ import './styles/index.css';
 // (notably on iOS Safari) never covers the message composer.
 const vv = window.visualViewport;
 const setH = () => {
-  document.documentElement.style.setProperty('--app-h', `${vv ? vv.height : window.innerHeight}px`);
+  // Only shrink the layout while the on-screen keyboard is open; otherwise use the full screen (100dvh).
+  const keyboardOpen = vv && window.innerHeight - vv.height > 120;
+  if (keyboardOpen) document.documentElement.style.setProperty('--app-h', `${vv!.height}px`);
+  else document.documentElement.style.removeProperty('--app-h');
   if (vv && vv.offsetTop > 0) window.scrollTo(0, 0);
 };
 setH();
