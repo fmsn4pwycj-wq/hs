@@ -22,6 +22,14 @@ export const DEFAULT_PREFS: Prefs = {
   notifications: { muted: false, showKindInPush: false, messageSound: 'chime', ringtone: 'heartbeat' },
 };
 
+// Sends a short technical error note to the server (no message content) so problems can be diagnosed.
+let lastDiag = 0;
+export function reportDiag(kind: string, detail: string) {
+  if (Date.now() - lastDiag < 5000) return;
+  lastDiag = Date.now();
+  supabase.from('client_diagnostics').insert({ kind, detail: detail.slice(0, 2000), user_agent: navigator.userAgent.slice(0, 400) }).then(() => {}, () => {});
+}
+
 type Handler = (payload: any) => void;
 export class Bus {
   private m = new Map<string, Set<Handler>>();
@@ -129,13 +137,15 @@ export function AppProvider(p: ProviderProps) {
         .on('postgres_changes', { event: '*', schema: 'public', table: 'user_keys' }, ({ new: row }: any) => { if (row?.user_id === partnerId) setPartnerKey(row.public_key); })
         .on('postgres_changes', { event: '*', schema: 'public', table: 'user_presence' }, ({ new: row }: any) => { if (row?.user_id === partnerId) setPartnerLastSeen(row.last_seen_at); });
       chRef.current = ch;
-      ch.subscribe((status) => {
-        if (disposed) return;
+      ch.subscribe((status, err) => {
+        if (disposed || chRef.current !== ch) return;
+        if (status !== 'SUBSCRIBED') reportDiag('realtime', `${status}: ${err?.message ?? ''}`);
         if (status === 'SUBSCRIBED') {
           retry = 0; setStatus('live'); setChannel(ch); bus.emit('resync');
           if (prefsRef.current.showOnline && document.visibilityState === 'visible') ch.track({ at: Date.now() });
         } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
           setStatus('down'); setChannel(null);
+          chRef.current = null;
           supabase.removeChannel(ch);
           window.clearTimeout(timer);
           timer = window.setTimeout(connect, Math.min(30000, 1000 * 2 ** retry++));
