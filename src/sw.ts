@@ -8,7 +8,7 @@ declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: Array<{ url: str
 
 cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);
-registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html')));
+registerRoute(new NavigationRoute(createHandlerBoundToURL(new URL('index.html', self.registration.scope).href)));
 
 self.addEventListener('message', (e) => { if (e.data?.type === 'SKIP_WAITING') self.skipWaiting(); });
 
@@ -23,11 +23,11 @@ self.addEventListener('push', (event) => {
     await self.registration.showNotification(data.title || 'H♥S', {
       body: data.body || 'New message',
       tag: data.tag || 'hs',
-      icon: '/icons/icon-192.png',
-      badge: '/icons/icon-192.png',
+      icon: new URL('icons/icon-192.png', self.registration.scope).href,
+      badge: new URL('icons/icon-192.png', self.registration.scope).href,
       renotify: true,
       requireInteraction: data.type === 'call',
-      data: { url: '/chat' },
+      data: { url: new URL('chat', self.registration.scope).href },
     } as NotificationOptions);
   })());
 });
@@ -36,7 +36,7 @@ self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-    for (const w of wins) { if ('focus' in w) { await (w as WindowClient).focus(); (w as WindowClient).navigate?.('/chat').catch(() => {}); return; } }
-    await self.clients.openWindow('/chat');
+    for (const w of wins) { if ('focus' in w) { await (w as WindowClient).focus(); (w as WindowClient).navigate?.(new URL('chat', self.registration.scope).href).catch(() => {}); return; } }
+    await self.clients.openWindow(new URL('chat', self.registration.scope).href);
   })());
 });

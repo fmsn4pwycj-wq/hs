@@ -135,7 +135,7 @@ function Boot({ session, onNotice }: { session: Session; onNotice: (s: string | 
       initialDisappear={data.disappear} logout={logout} lockNow={() => { if (lockEnabled()) setLocked(true); }}>
       <ChatProvider>
         <CallProvider>
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
             <Shell onRevoked={() => hardSignOut(t('revoked'))} locked={locked} setLocked={setLocked} />
           </BrowserRouter>
         </CallProvider>
