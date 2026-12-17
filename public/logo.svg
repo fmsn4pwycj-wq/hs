@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 96">
+  <g fill="#D6B36B" font-family="Cormorant Garamond, Georgia, serif" font-size="84" font-weight="600">
+    <text x="8" y="78">H</text><text x="172" y="78">S</text>
+  </g>
+  <path d="M120 82 C96 66 86 54 86 42 a16 16 0 0 1 34-7 a16 16 0 0 1 34 7 c0 12-10 24-34 40z" fill="#D7263D"/>
+</svg>

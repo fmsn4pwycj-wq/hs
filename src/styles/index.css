@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-bg: 17 17 19; --c-surface: 32 32 36; --c-accent: 214 179 107; --c-bubble: 109 85 46; --c-text: 247 242 233;
+  --font-scale: 1;
+  --sat: env(safe-area-inset-top); --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left); --sar: env(safe-area-inset-right);
+}
+html, body, #root { height: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  @apply bg-bg text-ink font-body antialiased;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  font-size: calc(16px * var(--font-scale));
+}
+/* Use dynamic viewport so the composer stays above the iOS keyboard */
+.app-h { height: 100dvh; height: var(--app-h, 100dvh); }
+.pt-safe { padding-top: max(env(safe-area-inset-top), 0px); }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+.px-safe { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+.no-select { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.scroll-y { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.glass { background: rgb(var(--c-surface) / 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-medium transition active:scale-[.97] disabled:opacity-50; }
+.btn-accent { @apply btn bg-accent text-bg shadow-soft; }
+.btn-ghost { @apply btn bg-surface text-ink; }
+.input { @apply w-full rounded-2xl bg-surface px-4 py-3 text-ink placeholder:text-ink/40 outline-none ring-1 ring-transparent focus:ring-accent/60 transition; }
+.card { @apply rounded-3xl bg-surface shadow-soft; }
+.icon-btn { @apply inline-flex h-10 w-10 items-center justify-center rounded-full text-ink/90 transition hover:bg-ink/10 active:scale-95; }
+.private-media { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; pointer-events: none; }
+[dir='rtl'] .flip-rtl { transform: scaleX(-1); }
+::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-thumb { background: rgb(var(--c-text) / .15); border-radius: 3px; }
+.bg-cur-15 { background: color-mix(in srgb, currentColor 15%, transparent); }
+.bg-cur-10 { background: color-mix(in srgb, currentColor 10%, transparent); }

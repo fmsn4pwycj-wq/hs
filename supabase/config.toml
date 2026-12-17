@@ -1,0 +1,14 @@
+project_id = "hs"
+
+# Minimal Supabase CLI config for H♥S functions.
+[functions.push-dispatch]
+verify_jwt = false   # called by the database with x-hs-internal secret
+
+[functions.cleanup]
+verify_jwt = false   # called by pg_cron with x-hs-internal secret
+
+[functions.open-view-once]
+verify_jwt = true
+
+[functions.ice-servers]
+verify_jwt = true
