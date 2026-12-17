@@ -22,7 +22,13 @@ export const updateSW = registerSW({
   onRegisteredSW(_url, reg) { if (reg) setInterval(() => reg.update().catch(() => {}), 30 * 60 * 1000); },
 });
 // Reload once when a new service worker takes control (new version deployed).
+// If this page was already controlled by an older version, reload as soon as the new one takes over.
+const hadController = !!navigator.serviceWorker?.controller;
 let reloading = false;
-navigator.serviceWorker?.addEventListener('controllerchange', () => { if (!reloading && sessionStorage.getItem('hs.swc')) { reloading = true; location.reload(); } sessionStorage.setItem('hs.swc', '1'); });
+navigator.serviceWorker?.addEventListener('controllerchange', () => { if (hadController && !reloading) { reloading = true; location.reload(); } });
+// Check for a new version whenever the app comes back to the foreground.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {});
+});
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
