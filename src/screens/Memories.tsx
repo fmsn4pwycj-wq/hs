@@ -204,7 +204,7 @@ function AlbumView({ album, items, onBack, reload }: { album: Album; items: Item
       {viewer && (
         <>
           <MediaViewer url={viewer.url} mime={viewer.body.att.mime} name={viewer.body.att.name} privateMedia={false} caption={viewer.body.caption} onClose={() => setViewer(null)} />
-          <div className="fixed inset-x-0 bottom-0 z-[76] flex flex-col gap-2 bg-black/80 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <div className="fixed inset-x-0 bottom-0 z-[96] flex flex-col gap-2 bg-black/80 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             <div className="flex gap-2">
               <input className="input flex-1 py-2" placeholder={t('caption')} value={caption} onChange={(e) => setCaption(e.target.value)} dir="auto" />
               <button className="btn-accent px-4 py-2" onClick={saveCaption}>{t('save')}</button>

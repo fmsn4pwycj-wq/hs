@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from '../Icon';
 
 /** Full-screen viewer. Private media (view-once / timed) has no download/share controls.
@@ -9,18 +10,20 @@ export function MediaViewer({ url, mime, name, privateMedia, onClose, caption }:
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
   }, [onClose]);
   const isVideo = mime.startsWith('video/');
-  return (
-    <div className="fixed inset-0 z-[75] flex flex-col bg-black pt-safe pb-safe" onContextMenu={(e) => privateMedia && e.preventDefault()}>
-      <div className="flex items-center justify-between p-3 text-white">
+  // Rendered into <body> so no parent (animations, scroll areas) can shrink or clip it.
+  return createPortal(
+    <div className="fixed inset-0 z-[95] flex flex-col bg-black" style={{ height: '100dvh' }} onContextMenu={(e) => privateMedia && e.preventDefault()} onClick={onClose}>
+      <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between bg-gradient-to-b from-black/60 to-transparent p-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white" onClick={(e) => e.stopPropagation()}>
         <button className="icon-btn text-white" onClick={onClose} aria-label="close"><Icon name="x" /></button>
         {!privateMedia && <a className="icon-btn text-white" href={url} download={name || (isVideo ? 'video' : 'photo')} aria-label="download"><Icon name="download" /></a>}
       </div>
-      <div className="flex min-h-0 flex-1 items-center justify-center p-2">
+      <div className="flex min-h-0 flex-1 items-center justify-center">
         {isVideo
-          ? <video src={url} controls autoPlay playsInline className="max-h-full max-w-full" controlsList={privateMedia ? 'nodownload noplaybackrate' : undefined} disablePictureInPicture={privateMedia} />
-          : <img src={url} alt="" className={`max-h-full max-w-full object-contain ${privateMedia ? 'private-media' : ''}`} draggable={!privateMedia} />}
+          ? <video src={url} controls autoPlay playsInline onClick={(e) => e.stopPropagation()} className="h-full w-full object-contain" controlsList={privateMedia ? 'nodownload noplaybackrate' : undefined} disablePictureInPicture={privateMedia} />
+          : <img src={url} alt="" onClick={(e) => e.stopPropagation()} className={`h-full w-full object-contain ${privateMedia ? 'private-media' : ''}`} draggable={!privateMedia} />}
       </div>
-      {caption && <p className="p-4 text-center text-white/90" dir="auto">{caption}</p>}
-    </div>
+      {caption && <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-center text-white/90" dir="auto">{caption}</p>}
+    </div>,
+    document.body,
   );
 }

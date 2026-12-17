@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Heart, Icon } from './Icon';
 import { getPersonalUrl } from '../lib/media';
 
@@ -42,14 +43,15 @@ export function Sheet({ open, onClose, children, title }: { open: boolean; onClo
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
   }, [open, onClose]);
   if (!open) return null;
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 animate-fadeUp sm:items-center" onClick={onClose}>
       <div className="max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-soft sm:rounded-3xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal>
         <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-ink/20 sm:hidden" />
         {title && <h3 className="mb-3 font-display text-xl font-semibold text-accent">{title}</h3>}
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

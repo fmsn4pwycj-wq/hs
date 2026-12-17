@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
         });
       } catch (e: any) {
         if (e?.statusCode === 404 || e?.statusCode === 410) await db.from('push_subscriptions').delete().eq('id', s.id);
-        else console.error('push failed', e?.statusCode);
+        else console.error('push failed', e?.statusCode, String(e?.body ?? '').slice(0, 200));
       }
     }
   }
