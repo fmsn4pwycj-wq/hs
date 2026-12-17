@@ -17,7 +17,12 @@ vv?.addEventListener('scroll', setH);
 window.addEventListener('orientationchange', () => setTimeout(setH, 300));
 
 export const updateSW = registerSW({
-  onNeedRefresh() { window.dispatchEvent(new CustomEvent('hs:update')); },
+  immediate: true,
+  onNeedRefresh() { updateSW(true); },
+  onRegisteredSW(_url, reg) { if (reg) setInterval(() => reg.update().catch(() => {}), 30 * 60 * 1000); },
 });
+// Reload once when a new service worker takes control (new version deployed).
+let reloading = false;
+navigator.serviceWorker?.addEventListener('controllerchange', () => { if (!reloading && sessionStorage.getItem('hs.swc')) { reloading = true; location.reload(); } sessionStorage.setItem('hs.swc', '1'); });
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);

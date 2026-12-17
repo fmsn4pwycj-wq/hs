@@ -11,6 +11,9 @@ precacheAndRoute(self.__WB_MANIFEST);
 registerRoute(new NavigationRoute(createHandlerBoundToURL(new URL('index.html', self.registration.scope).href)));
 
 self.addEventListener('message', (e) => { if (e.data?.type === 'SKIP_WAITING') self.skipWaiting(); });
+// Apply updates immediately so both phones always run the latest version.
+self.addEventListener('install', () => { self.skipWaiting(); });
+self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
 
 self.addEventListener('push', (event) => {
   let data: { title?: string; body?: string; tag?: string; type?: string } = {};
