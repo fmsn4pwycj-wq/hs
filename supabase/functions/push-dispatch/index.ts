@@ -32,7 +32,7 @@ Deno.serve(async (req) => {
     if (n.muted && p.type === 'message') continue;
     const showKind = n.showKindInPush === true; // off by default: even the message type stays private
 
-    let title = 'H♥S';
+    const title = 'Just You & Me';
     let body = 'New message';
     if (p.type === 'call') body = p.media === 'video' ? 'Incoming video call' : 'Incoming call';
     else if (p.type === 'missed_call') body = 'Missed call';

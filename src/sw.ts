@@ -23,7 +23,7 @@ self.addEventListener('push', (event) => {
     const visible = wins.some((w) => (w as WindowClient).visibilityState === 'visible');
     // If the app is open and visible, the in-app UI already handles it (except calls).
     if (visible && data.type === 'message') return;
-    await self.registration.showNotification(data.title || 'H♥S', {
+    await self.registration.showNotification(data.title || 'Just You & Me', {
       body: data.body || 'New message',
       tag: data.tag || 'hs',
       icon: new URL('icons/icon-192.png', self.registration.scope).href,

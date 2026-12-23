@@ -21,8 +21,8 @@ export default defineConfig({
       injectRegister: false,
       injectManifest: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'] },
       manifest: {
-        name: 'H♥S — Just You & Me',
-        short_name: 'H♥S',
+        name: 'Just You & Me',
+        short_name: '♥',
         description: 'Just You & Me — a private space for two.',
         theme_color: '#111113',
         background_color: '#111113',

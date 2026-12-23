@@ -5,8 +5,8 @@ import { getPersonalUrl } from '../lib/media';
 
 export function Logo({ size = 40, className = '' }: { size?: number; className?: string }) {
   return (
-    <div className={`flex items-center gap-1 font-display font-semibold text-accent ${className}`} style={{ fontSize: size, lineHeight: 1 }} dir="ltr" aria-label="H♥S">
-      <span>H</span><Heart size={size * 0.62} className="animate-beat" /><span>S</span>
+    <div className={`flex items-center justify-center ${className}`} style={{ lineHeight: 1 }} aria-label="Just You & Me">
+      <Heart size={size * 1.15} className="animate-beat drop-shadow-[0_4px_18px_rgba(215,38,61,0.45)]" />
     </div>
   );
 }

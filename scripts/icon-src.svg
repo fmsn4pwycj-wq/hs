@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs><radialGradient id="g" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#26262b"/><stop offset="1" stop-color="#0c0c0e"/></radialGradient>
-  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D9A0"/><stop offset="1" stop-color="#B8934A"/></linearGradient></defs>
-  <rect width="512" height="512" fill="url(#g)"/>
-  <g fill="url(#gold)" font-family="DejaVu Serif, Georgia, serif" font-size="210" font-weight="bold" text-anchor="middle">
-    <text x="120" y="330">H</text><text x="392" y="330">S</text>
-  </g>
-  <path d="M256 352 C212 322 192 298 192 272 a32 32 0 0 1 64-12 a32 32 0 0 1 64 12 c0 26-20 50-64 80z" fill="#D7263D"/>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0b0b0d"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="52%" r="45%"><stop offset="0" stop-color="#D7263D" stop-opacity=".45"/><stop offset="1" stop-color="#D7263D" stop-opacity="0"/></radialGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0455C"/><stop offset="1" stop-color="#B51A2F"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D9A0"/><stop offset="1" stop-color="#B8934A"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="268" r="210" fill="url(#glow)"/>
+  <path d="M256 404 C150 330 112 278 112 220 a76 76 0 0 1 144-34 a76 76 0 0 1 144 34 c0 58-38 110-144 184z" fill="url(#heart)" stroke="url(#gold)" stroke-width="7"/>
+  <path d="M178 196 a44 44 0 0 1 52-18" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="12" stroke-linecap="round"/>
 </svg>

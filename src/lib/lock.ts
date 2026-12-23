@@ -47,7 +47,7 @@ export async function registerBiometrics(userId: string, username: string): Prom
   const cred = (await navigator.credentials.create({
     publicKey: {
       challenge: crypto.getRandomValues(new Uint8Array(32)),
-      rp: { name: 'H♥S', id: location.hostname },
+      rp: { name: 'Just You & Me', id: location.hostname },
       user: { id: new TextEncoder().encode(userId), name: username, displayName: username },
       pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
       authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
